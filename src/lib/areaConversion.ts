@@ -18,11 +18,12 @@ export interface AreaUnit {
  * 1. Alqueire paulista (24.200 m²) — SOMENTE o paulista
  * 2. Hectare (10.000 m²)
  * 3. m² (1)
- * 4. Braça quadrada (4,84 m² — braça de 2,2 m)
- * 5. Celamim (1.512,5 m² — 1/16 do alq. paulista)
- * 6. Tarefa (12,5×12,5 braças) = 756,25 m²
- * 7. Tarefa (15×15 braças) = 1.089 m²
- * 8. Quilômetro quadrado (1.000.000 m²)
+ * 4. Palmo quadrado (0,0484 m² — palmo de 0,22 m)
+ * 5. Braça quadrada (4,84 m² — braça de 2,2 m)
+ * 6. Celamim (1.512,5 m² — 1/16 do alq. paulista)
+ * 7. Tarefa (12,5×12,5 braças) = 756,25 m²
+ * 8. Tarefa (15×15 braças) = 1.089 m²
+ * 9. Quilômetro quadrado (1.000.000 m²)
  */
 export const AREA_UNITS: AreaUnit[] = [
   {
@@ -50,6 +51,16 @@ export const AREA_UNITS: AreaUnit[] = [
     symbol: 'm²',
     factorInSqMeters: 1,
     description: 'Unidade base do Sistema Internacional',
+  },
+  {
+    id: 'palmo_quadrado',
+    name: 'Palmo quadrado',
+    plural: 'Palmos quadrados',
+    symbol: 'palmo²',
+    pluralSymbol: 'palmos²',
+    factorInSqMeters: 0.0484,
+    description: '0,22 m × 0,22 m = 0,0484 m²',
+    formulaHint: '1 palmo² = 0,0484 m²',
   },
   {
     id: 'braca_quadrada',

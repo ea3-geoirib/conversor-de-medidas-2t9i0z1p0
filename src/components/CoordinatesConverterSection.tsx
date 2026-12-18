@@ -49,7 +49,7 @@ export function CoordinatesConverterSection() {
           <div className="space-y-1">
             <div className="flex items-center gap-2">
               <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-sky-500/10 text-sky-600 dark:bg-sky-500/20 dark:text-sky-400 font-semibold text-xs ring-1 ring-sky-500/30">
-                02
+                04
               </span>
               <CardTitle className="text-xl sm:text-2xl font-bold tracking-tight text-foreground flex items-center gap-2">
                 Conversor de Coordenadas

@@ -1,8 +1,10 @@
 import { useEffect } from 'react'
 import { AreasConverterSection } from '@/components/AreasConverterSection'
+import { LengthConverterSection } from '@/components/LengthConverterSection'
+import { AreaSumSection } from '@/components/AreaSumSection'
 import { CoordinatesConverterSection } from '@/components/CoordinatesConverterSection'
 import { ThemeToggle } from '@/components/ThemeToggle'
-import { Ruler, Sparkles, MapPin } from 'lucide-react'
+import { Ruler, Sparkles, MapPin, MoveHorizontal } from 'lucide-react'
 
 export default function Index() {
   useEffect(() => {
@@ -52,6 +54,16 @@ export default function Index() {
           <AreasConverterSection />
         </section>
 
+        {/* 2) SEÇÃO COMPRIMENTO */}
+        <section aria-label="Seção de Conversão de Comprimentos">
+          <LengthConverterSection />
+        </section>
+
+        {/* 3) SEÇÃO SOMA DE ÁREAS */}
+        <section aria-label="Seção de Soma de Áreas">
+          <AreaSumSection />
+        </section>
+
         {/* Divisor suave */}
         <div className="relative py-2" aria-hidden="true">
           <div className="absolute inset-0 flex items-center">
@@ -59,7 +71,7 @@ export default function Index() {
           </div>
           <div className="relative flex justify-center text-xs uppercase">
             <span className="bg-background px-3 text-muted-foreground font-medium flex items-center gap-1.5">
-              <MapPin className="h-3.5 w-3.5 text-sky-500" />
+              <MoveHorizontal className="h-3.5 w-3.5 text-sky-500" />
               Georreferenciamento
             </span>
           </div>

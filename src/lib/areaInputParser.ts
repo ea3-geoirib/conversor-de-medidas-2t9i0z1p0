@@ -19,7 +19,7 @@ const HALF_WORDS = ['meio', 'meia', 'metade']
 
 /** Palavras de unidade aceitas junto ao número e ignoradas na interpretação. */
 const UNIT_WORDS_RE =
-  /\b(?:m²|m2|km²|km2|ha|hectares|hectare|alqueires|alqueire|alq|metros|metro|m|braças|braça)\b/g
+  /\b(?:m²|m2|km²|km2|ha|hectares|hectare|alqueires|alqueire|alq|metros|metro|m|braças|braça|varas|vara|palmos|palmo|léguas|leguas|légua|legua|mm|cm|km)\b/g
 
 /**
  * Interpreta uma expressão simples: número com vírgula/ponto, espaço de milhar opcional,

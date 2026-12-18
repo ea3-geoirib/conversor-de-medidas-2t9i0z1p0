@@ -81,7 +81,7 @@ export function AreasConverterSection() {
           <div className="flex items-center gap-2 self-end sm:self-auto">
             <ClearButton
               label="Zerar tudo"
-              ariaLabel="Zerar todos os campos de área e o campo de coordenadas"
+              ariaLabel="Zerar todos os campos de área, comprimento, soma de áreas e coordenadas"
               onClick={handleReset}
             />
           </div>
