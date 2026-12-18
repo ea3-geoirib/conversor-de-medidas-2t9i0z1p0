@@ -6,8 +6,9 @@ import { Label } from '@/components/ui/label'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
-import { Copy, Check, Compass, AlertCircle, Sparkles, RotateCcw, MapPin } from 'lucide-react'
+import { Copy, Check, Compass, AlertCircle, Sparkles, MapPin } from 'lucide-react'
 import { toast } from 'sonner'
+import { ClearButton } from '@/components/ClearButton'
 
 export function CoordinatesConverterSection() {
   const [inputCoords, setInputCoords] = useState<string>('-23.5505, -46.6333')
@@ -55,22 +56,16 @@ export function CoordinatesConverterSection() {
             </div>
             <CardDescription className="text-sm text-muted-foreground">
               Digite lat-long em qualquer formato (decimal com sinal, graus/minutos/segundos, com ou
-              sem N/S/E/W). Saída em DMS com 3 casas e Decimal KML com 7 casas.
+              sem N/S/E/W). Saída em DMS com 3 casas e decimal com 7 casas.
             </CardDescription>
           </div>
 
           <div className="flex items-center gap-2 self-end sm:self-auto">
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
+            <ClearButton
+              label="Limpar"
+              ariaLabel="Limpar campo de coordenadas"
               onClick={handleReset}
-              className="h-8 text-xs font-medium gap-1.5"
-              aria-label="Limpar campo de coordenadas"
-            >
-              <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-              Limpar
-            </Button>
+            />
           </div>
         </div>
 
@@ -143,8 +138,7 @@ export function CoordinatesConverterSection() {
 
           {inputCoords.trim() === '' && (
             <p className="text-xs text-muted-foreground">
-              Dica: você pode colar coordenadas do Google Maps, GPS agrícola, KML ou anotações de
-              campo.
+              Dica: você pode colar coordenadas do Google Maps, GPS agrícola ou anotações de campo.
             </p>
           )}
         </div>
@@ -268,7 +262,7 @@ export function CoordinatesConverterSection() {
             <div className="flex items-center justify-between pb-2 border-b border-border/50 mb-3">
               <div className="flex items-center gap-2">
                 <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                  Decimal (Padrão KML / GIS)
+                  Decimal (Padrão GIS)
                 </span>
                 <Badge
                   variant="outline"
@@ -285,9 +279,9 @@ export function CoordinatesConverterSection() {
                   size="sm"
                   className="h-7 text-xs gap-1 text-muted-foreground hover:text-foreground"
                   onClick={() =>
-                    handleCopy(result.combinedKmlString!, 'Decimal KML completo', 'kml_all')
+                    handleCopy(result.combinedKmlString!, 'Decimal completo', 'kml_all')
                   }
-                  aria-label="Copiar par Decimal KML completo"
+                  aria-label="Copiar par decimal completo"
                 >
                   {copiedKey === 'kml_all' ? (
                     <Check className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
@@ -358,8 +352,8 @@ export function CoordinatesConverterSection() {
                 </div>
 
                 <div className="pt-1 text-[11px] text-muted-foreground leading-relaxed">
-                  Formato KML padrão com ponto decimal e sinal negativo para hemisférios Sul (S) e
-                  Oeste (W).
+                  Formato decimal padrão com ponto e sinal negativo para hemisférios Sul (S) e Oeste
+                  (W).
                 </div>
               </div>
             ) : (

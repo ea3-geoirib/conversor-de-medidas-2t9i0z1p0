@@ -23,7 +23,7 @@ export default function Index() {
                 Conversor de Medidas
               </span>
               <span className="text-[11px] sm:text-xs text-muted-foreground block leading-tight">
-                Padrão Interior Paulista & Coordenadas KML
+                Padrão Interior Paulista & Coordenadas
               </span>
             </div>
           </div>
@@ -75,11 +75,11 @@ export default function Index() {
       <footer className="border-t border-border/60 py-6 text-center text-xs text-muted-foreground mt-8 bg-muted/10">
         <div className="container max-w-4xl mx-auto px-4 space-y-1">
           <p className="font-medium text-foreground/80">
-            Conversor de Medidas — Interior Paulista & Padrão KML
+            Conversor de Medidas — Interior Paulista & Coordenadas
           </p>
           <p>
             Cálculos locais sem armazenamento • Alqueire paulista (24.200 m²) • Celamim (1.512,5 m²)
-            • Precisão KML 7 casas
+            • Precisão decimal de 7 casas
           </p>
         </div>
       </footer>

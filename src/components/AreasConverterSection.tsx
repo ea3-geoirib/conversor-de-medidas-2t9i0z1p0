@@ -1,4 +1,4 @@
-import { useState, useId } from 'react'
+import { useState } from 'react'
 import {
   AREA_UNITS,
   convertFromSqMeters,
@@ -12,9 +12,10 @@ import { Label } from '@/components/ui/label'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
-import { ArrowRightLeft, Copy, Check, Sparkles, RotateCcw, Info } from 'lucide-react'
+import { ArrowRightLeft, Copy, Check, Sparkles, Info } from 'lucide-react'
 import { toast } from 'sonner'
 import { CLEAR_ALL_EVENT } from '@/lib/clearAll'
+import { ClearButton } from '@/components/ClearButton'
 
 export function AreasConverterSection() {
   // Guardamos qual unidade foi a última fonte preenchida pelo usuário e o texto digitado
@@ -80,16 +81,11 @@ export function AreasConverterSection() {
           </div>
 
           <div className="flex items-center gap-2 self-end sm:self-auto">
-            <Button
-              type="button"
-              variant="outline"
+            <ClearButton
+              label="Zerar tudo"
+              ariaLabel="Zerar todos os campos de área e o campo de coordenadas"
               onClick={handleReset}
-              className="h-11 px-4 text-sm font-semibold gap-2 rounded-xl border-destructive/40 text-destructive hover:bg-destructive/10 hover:text-destructive dark:hover:bg-destructive/20 touch-manipulation"
-              aria-label="Zerar todos os campos de área e o campo de coordenadas"
-            >
-              <RotateCcw className="h-4 w-4" aria-hidden="true" />
-              Zerar tudo
-            </Button>
+            />
           </div>
         </div>
 
@@ -162,6 +158,10 @@ export function AreasConverterSection() {
             // Rótulo no singular/plural conforme o valor exibido (braça, tarefa, celamim)
             const resultSymbol = unitSymbolFor(unit, calculatedVal)
 
+            // Rótulo dos campos de entrada: mesma regra de plural, sobre o valor que aparece no campo
+            const inputNumber = isActive ? parsedActiveVal : calculatedVal
+            const inputSymbol = unitSymbolFor(unit, inputNumber)
+
             const isCopied = copiedUnitId === unit.id
 
             return (
@@ -187,7 +187,7 @@ export function AreasConverterSection() {
                         variant="secondary"
                         className="text-[11px] font-mono font-medium px-1.5 py-0 bg-muted/80 text-muted-foreground border-border/50"
                       >
-                        {unit.symbol}
+                        {inputSymbol}
                       </Badge>
                     </div>
                     <p className="text-xs text-muted-foreground leading-relaxed">
@@ -215,7 +215,7 @@ export function AreasConverterSection() {
                         aria-label={`Digitar valor em ${unit.name}`}
                       />
                       <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-xs font-mono text-muted-foreground font-semibold">
-                        {unit.symbol}
+                        {inputSymbol}
                       </span>
                     </div>
                   </div>
