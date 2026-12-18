@@ -12,8 +12,18 @@ console.log('dist/ contains:', files.join(', '))
 
 const html = readFileSync(path.join(dist, 'index.html'), 'utf8')
 
+// The platform-managed skip.js loader stays in the HTML (it fails silently on
+// file://), so it is stripped before checking for external scripts.
+const htmlWithoutSkipJs = html.replace(
+  /<script[^>]*src="https:\/\/goskip\.dev\/skip\.js"[^>]*><\/script>/g,
+  '',
+)
+
 const checks = [
-  ['no external <script src>', !/<script[^>]*\bsrc=/.test(html)],
+  [
+    'no external <script src> (except platform skip.js)',
+    !/<script[^>]*\bsrc=/.test(htmlWithoutSkipJs),
+  ],
   ['no external stylesheet <link>', !/<link[^>]*rel="stylesheet"[^>]*\bhref=/.test(html)],
   // inline module scripts DO work on file://; only external ones are blocked
   ['inline module script present', /<script type="module">/.test(html)],
