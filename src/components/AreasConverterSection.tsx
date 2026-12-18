@@ -5,6 +5,7 @@ import {
   convertToSqMeters,
   formatBrazilianNumber,
   parseBrazilianNumber,
+  unitSymbolFor,
 } from '@/lib/areaConversion'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -158,6 +159,9 @@ export function AreasConverterSection() {
             const formattedConverted =
               calculatedVal !== null ? formatBrazilianNumber(calculatedVal) : '—'
 
+            // Rótulo no singular/plural conforme o valor exibido (braça, tarefa, celamim)
+            const resultSymbol = unitSymbolFor(unit, calculatedVal)
+
             const isCopied = copiedUnitId === unit.id
 
             return (
@@ -227,7 +231,7 @@ export function AreasConverterSection() {
                           {formattedConverted}
                         </span>
                         <span className="font-mono text-xs text-muted-foreground shrink-0 font-medium">
-                          {unit.symbol}
+                          {resultSymbol}
                         </span>
                       </div>
                     </div>
@@ -238,7 +242,7 @@ export function AreasConverterSection() {
                       size="icon"
                       className="h-8 w-8 shrink-0 text-muted-foreground hover:text-foreground"
                       aria-label={`Copiar valor convertido de ${unit.name}`}
-                      onClick={() => handleCopyConverted(unit.id, formattedConverted, unit.symbol)}
+                      onClick={() => handleCopyConverted(unit.id, formattedConverted, resultSymbol)}
                       disabled={calculatedVal === null}
                     >
                       {isCopied ? (

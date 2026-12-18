@@ -3,6 +3,7 @@ export interface AreaUnit {
   name: string
   plural: string
   symbol: string
+  pluralSymbol?: string // rótulo no plural, usado quando o valor exibido é >= 2 (só unidades sem abreviação-padrão)
   factorInSqMeters: number // quantos m² vale 1 unidade
   description: string
   formulaHint?: string
@@ -33,6 +34,7 @@ export const AREA_UNITS: AreaUnit[] = [
     name: 'Braça quadrada',
     plural: 'Braças quadradas',
     symbol: 'braça²',
+    pluralSymbol: 'braças²',
     factorInSqMeters: 4.84,
     description: 'Braça linear de 2,20 m (2,20 × 2,20 = 4,84 m²)',
     formulaHint: '1 braça² = 4,84 m²',
@@ -42,6 +44,7 @@ export const AREA_UNITS: AreaUnit[] = [
     name: 'Celamim',
     plural: 'Celamins',
     symbol: 'celamim',
+    pluralSymbol: 'celamins',
     factorInSqMeters: 1512.5,
     description: '12,5 × 25 braças = 27,5 m × 55 m (1/16 do alqueire paulista)',
     formulaHint: '1 celamim = 1.512,5 m²',
@@ -51,6 +54,7 @@ export const AREA_UNITS: AreaUnit[] = [
     name: 'Tarefa (12,5 × 12,5 braças)',
     plural: 'Tarefas (12,5 × 12,5)',
     symbol: 'tarefa (12,5²)',
+    pluralSymbol: 'tarefas (12,5²)',
     factorInSqMeters: 756.25,
     description: '27,5 m × 27,5 m (12,5 braças de 2,20 m)',
     formulaHint: '1 tarefa = 756,25 m²',
@@ -60,6 +64,7 @@ export const AREA_UNITS: AreaUnit[] = [
     name: 'Tarefa (15 × 15 braças)',
     plural: 'Tarefas (15 × 15)',
     symbol: 'tarefa (15²)',
+    pluralSymbol: 'tarefas (15²)',
     factorInSqMeters: 1089,
     description: '33 m × 33 m (15 braças de 2,20 m)',
     formulaHint: '1 tarefa = 1.089 m²',
@@ -92,6 +97,17 @@ export const AREA_UNITS: AreaUnit[] = [
     formulaHint: '1 km² = 1.000.000 m²',
   },
 ]
+
+/**
+ * Rótulo da unidade conforme o valor exibido: plural quando o valor arredondado
+ * (mesma precisão da exibição) for igual ou superior a 2. Unidades sem pluralSymbol
+ * (m², ha, km², alq. paulista) mantêm sempre o mesmo rótulo.
+ */
+export function unitSymbolFor(unit: AreaUnit, value: number | null): string {
+  if (!unit.pluralSymbol || value === null || !Number.isFinite(value)) return unit.symbol
+  const shown = Math.round(value * 10000) / 10000
+  return shown >= 2 ? unit.pluralSymbol : unit.symbol
+}
 
 /**
  * Converte de uma unidade de origem para metros quadrados
