@@ -3,6 +3,7 @@ import { AreasConverterSection } from '@/components/AreasConverterSection'
 import { LengthConverterSection } from '@/components/LengthConverterSection'
 import { AreaSumSection } from '@/components/AreaSumSection'
 import { CoordinatesConverterSection } from '@/components/CoordinatesConverterSection'
+import { ShareButtons } from '@/components/ShareButtons'
 import { ThemeToggle } from '@/components/ThemeToggle'
 import { Ruler, Sparkles, MapPin, MoveHorizontal } from 'lucide-react'
 
@@ -93,6 +94,9 @@ export default function Index() {
             Cálculos locais sem armazenamento • Alqueire paulista (24.200 m²) • Celamim (1.512,5 m²)
             • Precisão decimal de 7 casas
           </p>
+          <div className="pt-2">
+            <ShareButtons />
+          </div>
         </div>
       </footer>
     </div>
