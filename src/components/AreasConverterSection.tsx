@@ -13,6 +13,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Badge } from '@/components/ui/badge'
 import { ArrowRightLeft, Copy, Check, Sparkles, RotateCcw, Info } from 'lucide-react'
 import { toast } from 'sonner'
+import { CLEAR_ALL_EVENT } from '@/lib/clearAll'
 
 export function AreasConverterSection() {
   // Guardamos qual unidade foi a última fonte preenchida pelo usuário e o texto digitado
@@ -39,7 +40,9 @@ export function AreasConverterSection() {
   const handleReset = () => {
     setActiveUnitId('m2')
     setRawInputValues({ m2: '' })
-    toast.success('Campos de área limpos')
+    // O mesmo botão também zera o campo de coordenadas (seção 02)
+    window.dispatchEvent(new Event(CLEAR_ALL_EVENT))
+    toast.success('Todos os campos foram zerados')
   }
 
   const handleSetExample = (unitId: string, exampleValue: string) => {
@@ -79,13 +82,12 @@ export function AreasConverterSection() {
             <Button
               type="button"
               variant="outline"
-              size="sm"
               onClick={handleReset}
-              className="h-8 text-xs font-medium gap-1.5"
-              aria-label="Limpar todos os campos de área"
+              className="h-11 px-4 text-sm font-semibold gap-2 rounded-xl border-destructive/40 text-destructive hover:bg-destructive/10 hover:text-destructive dark:hover:bg-destructive/20 touch-manipulation"
+              aria-label="Zerar todos os campos de área e o campo de coordenadas"
             >
-              <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-              Limpar
+              <RotateCcw className="h-4 w-4" aria-hidden="true" />
+              Zerar tudo
             </Button>
           </div>
         </div>

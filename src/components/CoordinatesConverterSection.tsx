@@ -1,5 +1,6 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { parseAndConvertCoordinates } from '@/lib/coordConversion'
+import { CLEAR_ALL_EVENT } from '@/lib/clearAll'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Button } from '@/components/ui/button'
@@ -31,6 +32,13 @@ export function CoordinatesConverterSection() {
     setInputCoords('')
     toast.success('Campo de coordenadas limpo')
   }
+
+  // O botão "Zerar tudo" (na seção de áreas) também limpa o campo de coordenadas
+  useEffect(() => {
+    const handleClearAll = () => setInputCoords('')
+    window.addEventListener(CLEAR_ALL_EVENT, handleClearAll)
+    return () => window.removeEventListener(CLEAR_ALL_EVENT, handleClearAll)
+  }, [])
 
   return (
     <Card className="border border-border/80 shadow-sm bg-card/95 backdrop-blur-xs">
