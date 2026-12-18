@@ -9,14 +9,13 @@
 
 @layer base {
   :root {
-    /* Tema claro: fundo pastel discreto (verde suave dessaturado) para dar
-       identidade à página sem perder a leveza. Superfícies em degradê:
-       página (95%) > cartão (98,5%) > campo de entrada (branco) e
-       campo de resposta (tom intermediário, --field-result). */
-    --background: 145 24% 95%;
+    /* Tema claro: hierarquia de 4 níveis de tom (4 = branco → 1 = mais escuro):
+       nível 4 campo de digitação (branco), nível 3 campo de resposta,
+       nível 2 fundo geral da página, nível 1 quadros das unidades de medida. */
+    --background: 145 22% 89.5%;
     --foreground: 222.2 84% 4.9%;
 
-    --card: 145 28% 98.5%;
+    --card: 145 30% 97.5%;
     --card-foreground: 222.2 84% 4.9%;
 
     --popover: 0 0% 100%;
@@ -25,25 +24,26 @@
     --primary: 222.2 84% 4.9%;
     --primary-foreground: 210 40% 98%;
 
-    --secondary: 145 18% 92.5%;
+    --secondary: 145 18% 90.5%;
     --secondary-foreground: 222.2 84% 4.9%;
 
-    --muted: 145 16% 92%;
-    --muted-foreground: 215.4 16.3% 40.9%;
+    --muted: 145 16% 90%;
+    --muted-foreground: 215.4 16.3% 36%;
 
-    --accent: 145 18% 92.5%;
+    --accent: 145 18% 90.5%;
     --accent-foreground: 222.2 84% 4.9%;
 
     --destructive: 0 72.2% 50.6%;
     --destructive-foreground: 210 40% 98%;
 
-    /* Campos do tema claro: entrada sempre branca; resposta em tom
-       intermediário, distinto do branco e do fundo pastel da página. */
+    /* Campos do tema claro: entrada sempre branca (nível 4); resposta em tom
+       intermediário (nível 3); quadros das unidades no nível 1, o mais escuro. */
     --field-input: 0 0% 100%;
-    --field-result: 145 20% 90.5%;
+    --field-result: 145 18% 93.5%;
+    --field-unit: 145 18% 86%;
 
-    --border: 145 14% 86%;
-    --input: 145 14% 84%;
+    --border: 145 14% 78%;
+    --input: 145 14% 76%;
     --ring: 142.1 76.2% 36.3%;
 
     --radius: 0.75rem;
@@ -113,6 +113,7 @@
       levemente mais claros que o cartão para manter a leitura boa. */
     --field-input: 217.2 32.6% 13%;
     --field-result: 217.2 32.6% 9%;
+    --field-unit: 222.2 84% 5.5%;
 
     --chart-1: 270 100% 44%;
     --chart-2: 164 100% 38%;

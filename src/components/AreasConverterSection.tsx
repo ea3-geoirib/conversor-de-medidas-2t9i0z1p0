@@ -168,8 +168,8 @@ export function AreasConverterSection() {
                 key={unit.id}
                 className={`group relative rounded-xl border p-3 sm:p-3.5 transition-all duration-200 ${
                   isActive
-                    ? 'border-emerald-500/60 bg-emerald-50/40 dark:bg-emerald-950/20 shadow-xs ring-1 ring-emerald-500/20'
-                    : 'border-border/70 bg-card hover:border-border hover:bg-muted/30'
+                    ? 'border-foreground/40 bg-field-unit dark:bg-field-unit'
+                    : 'border-border/50 bg-field-unit hover:border-border/80'
                 }`}
               >
                 <div className="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
@@ -208,7 +208,7 @@ export function AreasConverterSection() {
                         placeholder="0,00"
                         className={`bg-field-input font-mono text-base font-medium pr-12 dark:bg-field-input transition-colors ${
                           isActive
-                            ? 'border-emerald-500 dark:border-emerald-500 focus-visible:ring-emerald-500/30'
+                            ? 'border-foreground/40 dark:border-foreground/40 focus-visible:ring-ring/40'
                             : ''
                         }`}
                         aria-label={`Digitar valor em ${unit.name}`}
@@ -220,7 +220,7 @@ export function AreasConverterSection() {
                   </div>
 
                   {/* Coluna 3: Valor convertido (à direita) */}
-                  <div className="md:col-span-4 flex items-center justify-between gap-2 rounded-lg bg-field-result px-3 py-2 border border-border/40">
+                  <div className="md:col-span-4 flex items-center justify-between gap-2 rounded-lg bg-field-result dark:bg-field-result px-3 py-2 border border-border/50 dark:border-border/40">
                     <div className="min-w-0 flex-1">
                       <span className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground block md:hidden">
                         Convertido

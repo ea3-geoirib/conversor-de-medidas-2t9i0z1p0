@@ -10,17 +10,37 @@ export interface AreaUnit {
 }
 
 /**
- * Unidades definidas estritamente segundo as regras do usuário:
- * 1. m² (1)
- * 2. Braça quadrada (4,84 m² — braça de 2,20 m)
- * 3. Celamim (1.512,5 m² — 12,5×25 braças = 27,5 m × 55 m; 1/16 do alqueire paulista). No lugar do litro.
- * 4. Tarefa (12,5×12,5 braças) = 756,25 m²
- * 5. Tarefa (15×15 braças) = 1.089 m²
- * 6. Hectare (10.000 m²)
- * 7. Alqueire paulista (24.200 m²) — SOMENTE o paulista
+ * Unidades definidas estritamente segundo as regras do usuário.
+ * Ordem: alqueire paulista e hectare no topo (pedidos do usuário); as demais
+ * unidades mantêm a ordem relativa original:
+ * 1. Alqueire paulista (24.200 m²) — SOMENTE o paulista
+ * 2. Hectare (10.000 m²)
+ * 3. m² (1)
+ * 4. Braça quadrada (4,84 m² — braça de 2,20 m)
+ * 5. Celamim (1.512,5 m² — 12,5×25 braças = 27,5 m × 55 m; 1/16 do alqueire paulista)
+ * 6. Tarefa (12,5×12,5 braças) = 756,25 m²
+ * 7. Tarefa (15×15 braças) = 1.089 m²
  * 8. Quilômetro quadrado (1.000.000 m²)
  */
 export const AREA_UNITS: AreaUnit[] = [
+  {
+    id: 'alqueire_paulista',
+    name: 'Alqueire paulista',
+    plural: 'Alqueires paulistas',
+    symbol: 'alq. paulista',
+    factorInSqMeters: 24200,
+    description: 'Padrão do interior paulista (5.000 braças² = 24.200 m²)',
+    formulaHint: '1 alqueire = 24.200 m²',
+  },
+  {
+    id: 'hectare',
+    name: 'Hectare',
+    plural: 'Hectares',
+    symbol: 'ha',
+    factorInSqMeters: 10000,
+    description: '100 m × 100 m (10.000 m²)',
+    formulaHint: '1 ha = 10.000 m²',
+  },
   {
     id: 'm2',
     name: 'Metro quadrado',

@@ -55,6 +55,7 @@ export default {
         field: {
           input: 'hsl(var(--field-input))',
           result: 'hsl(var(--field-result))',
+          unit: 'hsl(var(--field-unit))',
         },
         accent: {
           DEFAULT: 'hsl(var(--accent))',
