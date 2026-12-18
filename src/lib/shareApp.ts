@@ -21,6 +21,23 @@ export function gmailComposeUrl(): string {
   return `https://mail.google.com/mail/?view=cm&fs=1&su=${subject}&body=${body}`
 }
 
+/** Contexto file:// (app copiado para o HD): a folha nativa não existe sem HTTPS. */
+export function isFileContext(): boolean {
+  return typeof window !== 'undefined' && window.location.protocol === 'file:'
+}
+
+/**
+ * Ambiente de toque (iPhone/Android): dispositivo cujo apontador principal é grosso
+ * e sem hover. Detecção por media query, mais confiável que o user agent.
+ */
+export function isTouchPrimaryDevice(): boolean {
+  return (
+    typeof window !== 'undefined' &&
+    typeof window.matchMedia === 'function' &&
+    window.matchMedia('(hover: none) and (pointer: coarse)').matches
+  )
+}
+
 /**
  * Plano B do botão Compartilhar: copia o link para a área de transferência.
  * Retorna true quando a cópia foi confirmada.
