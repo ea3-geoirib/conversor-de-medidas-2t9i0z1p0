@@ -159,7 +159,7 @@ export function AreasConverterSection() {
                     : 'border-border/50 bg-field-unit hover:border-border/80'
                 }`}
               >
-                <div className="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+                <div className="grid grid-cols-1 md:grid-cols-12 gap-3 md:items-start">
                   {/* Coluna 1: Label e descrição */}
                   <div className="md:col-span-4 space-y-0.5">
                     <div className="flex items-center gap-2 flex-wrap">

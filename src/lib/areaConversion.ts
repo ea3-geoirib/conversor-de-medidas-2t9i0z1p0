@@ -19,7 +19,7 @@ export interface AreaUnit {
  * 2. Hectare (10.000 m²)
  * 3. m² (1)
  * 4. Braça quadrada (4,84 m² — braça de 2,2 m)
- * 5. Celamim (1.512,5 m² — 12,5×25 braças = 27,5 m × 55 m; 1/16 do alqueire paulista)
+ * 5. Celamim (1.512,5 m² — 1/16 do alq. paulista)
  * 6. Tarefa (12,5×12,5 braças) = 756,25 m²
  * 7. Tarefa (15×15 braças) = 1.089 m²
  * 8. Quilômetro quadrado (1.000.000 m²)
@@ -31,7 +31,7 @@ export const AREA_UNITS: AreaUnit[] = [
     plural: 'Alqueires paulistas',
     symbol: 'alq. paulista',
     factorInSqMeters: 24200,
-    description: 'Padrão do interior paulista (5.000 braças² = 24.200 m²)',
+    description: '5.000 braças² = 24.200 m² (2,42 ha)',
     formulaHint: '1 alqueire = 24.200 m²',
   },
   {
@@ -68,8 +68,7 @@ export const AREA_UNITS: AreaUnit[] = [
     symbol: 'celamim',
     pluralSymbol: 'celamins',
     factorInSqMeters: 1512.5,
-    description: '12,5 × 25 braças = 27,5 m × 55 m (1/16 do alqueire paulista)',
-    // (sem zeros à direita: 27,5 m e 55 m já estão na forma canônica)
+    description: '1/16 do alq. paulista',
     formulaHint: '1 celamim = 1.512,5 m²',
   },
   {
@@ -79,7 +78,7 @@ export const AREA_UNITS: AreaUnit[] = [
     symbol: 'tarefa (12,5²)',
     pluralSymbol: 'tarefas (12,5²)',
     factorInSqMeters: 756.25,
-    description: '27,5 m × 27,5 m (12,5 braças de 2,2 m)',
+    description: '',
     formulaHint: '1 tarefa = 756,25 m²',
   },
   {
@@ -89,26 +88,8 @@ export const AREA_UNITS: AreaUnit[] = [
     symbol: 'tarefa (15²)',
     pluralSymbol: 'tarefas (15²)',
     factorInSqMeters: 1089,
-    description: '33 m × 33 m (15 braças de 2,2 m)',
+    description: '',
     formulaHint: '1 tarefa = 1.089 m²',
-  },
-  {
-    id: 'hectare',
-    name: 'Hectare',
-    plural: 'Hectares',
-    symbol: 'ha',
-    factorInSqMeters: 10000,
-    description: '100 m × 100 m (10.000 m²)',
-    formulaHint: '1 ha = 10.000 m²',
-  },
-  {
-    id: 'alqueire_paulista',
-    name: 'Alqueire paulista',
-    plural: 'Alqueires paulistas',
-    symbol: 'alq. paulista',
-    factorInSqMeters: 24200,
-    description: 'Padrão do interior paulista (5.000 braças² = 24.200 m²)',
-    formulaHint: '1 alqueire = 24.200 m²',
   },
   {
     id: 'km2',
