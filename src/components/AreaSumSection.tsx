@@ -106,11 +106,15 @@ const SUM_UNITS: AreaUnit[] = [
   },
 ]
 
-/** Unidades dos 3 campos de resposta (valores em m² de cada fator). */
+/**
+ * Unidades dos 3 campos de resposta (valores em m² de cada fator).
+ * Nome no singular: o rótulo pluraliza via areaNameFor (>= 2 → plural),
+ * mesma regra das demais seções. 'alq. paulista' nunca pluraliza no símbolo.
+ */
 const RESULT_UNITS: AreaUnit[] = [
   {
     id: 'hectare',
-    name: 'Hectares',
+    name: 'Hectare',
     plural: 'Hectares',
     symbol: 'ha',
     factorInSqMeters: 10000,
@@ -118,7 +122,7 @@ const RESULT_UNITS: AreaUnit[] = [
   },
   {
     id: 'm2',
-    name: 'Metros quadrados',
+    name: 'Metro quadrado',
     plural: 'Metros quadrados',
     symbol: 'm²',
     factorInSqMeters: 1,
@@ -126,7 +130,7 @@ const RESULT_UNITS: AreaUnit[] = [
   },
   {
     id: 'alqueire_paulista',
-    name: 'Alqueires paulistas',
+    name: 'Alqueire paulista',
     plural: 'Alqueires paulistas',
     symbol: 'alq. paulista',
     factorInSqMeters: 24200,
@@ -349,6 +353,8 @@ export function AreaSumSection() {
           {RESULT_UNITS.map((unit) => {
             const value =
               totalSqMeters !== null ? convertFromSqMeters(totalSqMeters, unit.id) : null
+            // Rótulo no singular/plural conforme o valor exibido (>= 2 → plural)
+            const resultName = areaNameFor(unit, value)
             const isCopied = copiedKey === `result-${unit.id}`
             const inputId = `area-sum-result-${unit.id}`
 
@@ -360,7 +366,7 @@ export function AreaSumSection() {
                       htmlFor={inputId}
                       className="text-sm sm:text-base font-semibold text-foreground"
                     >
-                      {unit.name}
+                      {resultName}
                     </Label>
                     <Badge
                       variant="secondary"
@@ -380,7 +386,7 @@ export function AreaSumSection() {
                       type="text"
                       value={value !== null ? formatBrazilianNumber(value) : ''}
                       placeholder="0,00"
-                      aria-label={`Total em ${unit.name}`}
+                      aria-label={`Total em ${resultName}`}
                       className="bg-field-input font-mono text-base h-11 font-bold border-foreground/60 dark:border-foreground/60"
                     />
                     <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 whitespace-nowrap text-xs font-mono text-muted-foreground font-semibold">
@@ -391,7 +397,7 @@ export function AreaSumSection() {
                     <button
                       type="button"
                       className="inline-flex items-center gap-1 text-[11px] text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded px-1 py-0.5"
-                      aria-label={`Copiar total em ${unit.name}`}
+                      aria-label={`Copiar total em ${resultName}`}
                       onClick={() =>
                         value !== null &&
                         handleCopy(`result-${unit.id}`, formatBrazilianNumber(value), unit.symbol)
