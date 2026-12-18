@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import {
   type AreaUnit,
+  areaNameFor,
   convertFromSqMeters,
   formatBrazilianNumber,
   unitSymbolFor,
@@ -13,6 +14,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Badge } from '@/components/ui/badge'
 import { Sigma, Sparkles, Info, Copy, Check } from 'lucide-react'
 import { toast } from 'sonner'
+import { ClearButton } from '@/components/ClearButton'
 
 /**
  * Unidades do somatório — mesmos fatores do parser da soma (quarta, meia quarta
@@ -176,6 +178,12 @@ export function AreaSumSection() {
 
   const handleSetExample = () => setRawValues({ ...EXAMPLE_FIELDS })
 
+  const handleReset = () => {
+    setRawValues({})
+    setCopiedKey(null)
+    toast.success('Campos da soma de áreas zerados')
+  }
+
   const handleCopy = (key: string, formattedValue: string, unitName: string) => {
     navigator.clipboard.writeText(`${formattedValue} ${unitName}`)
     setCopiedKey(key)
@@ -201,6 +209,14 @@ export function AreaSumSection() {
               alqueires paulistas. Aceita decimais (3,5) e frações (3 1/2).
             </CardDescription>
           </div>
+
+          <div className="flex items-center gap-2 self-end sm:self-auto">
+            <ClearButton
+              label="Zerar soma"
+              ariaLabel="Zerar os campos da soma de áreas"
+              onClick={handleReset}
+            />
+          </div>
         </div>
 
         {/* Exemplo rápido */}
@@ -224,6 +240,8 @@ export function AreaSumSection() {
           {parsedValues.map(({ unit, raw, parsed }) => {
             const inputId = `area-sum-input-${unit.id}`
             const isCopied = copiedKey === unit.id
+            // Rótulo no singular/plural conforme o valor exibido (>= 2 → plural)
+            const inputName = areaNameFor(unit, parsed)
             const symbol = unitSymbolFor(unit, parsed)
 
             return (
@@ -243,7 +261,7 @@ export function AreaSumSection() {
                         htmlFor={inputId}
                         className="text-sm sm:text-base font-semibold text-foreground cursor-pointer group-hover:text-primary transition-colors"
                       >
-                        {unit.name}
+                        {inputName}
                       </Label>
                       <Badge
                         variant="secondary"
@@ -272,7 +290,7 @@ export function AreaSumSection() {
                         className={`bg-field-input font-mono text-base h-11 font-medium transition-colors ${
                           symbol.startsWith('tarefa') ? 'pr-36' : 'pr-12'
                         }`}
-                        aria-label={`Quantidade em ${unit.plural}`}
+                        aria-label={`Quantidade em ${inputName}`}
                       />
                       <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 whitespace-nowrap text-xs font-mono text-muted-foreground font-semibold">
                         {symbol}
@@ -282,7 +300,7 @@ export function AreaSumSection() {
                       <button
                         type="button"
                         className="inline-flex items-center gap-1 text-[11px] text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded px-1 py-0.5"
-                        aria-label={`Copiar a contribuição em ${unit.plural}`}
+                        aria-label={`Copiar a contribuição em ${inputName}`}
                         onClick={() =>
                           parsed !== null &&
                           handleCopy(

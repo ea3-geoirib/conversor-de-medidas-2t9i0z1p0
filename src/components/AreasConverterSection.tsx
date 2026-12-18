@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import {
   AREA_UNITS,
+  areaNameFor,
   convertFromSqMeters,
   convertToSqMeters,
   formatBrazilianNumber,
@@ -146,9 +147,10 @@ export function AreasConverterSection() {
                 ? formatBrazilianNumber(calculatedVal)
                 : ''
 
-            // Rótulo no singular/plural conforme o valor exibido (braça, tarefa, celamim)
+            // Rótulo no singular/plural conforme o valor exibido (>= 2 → plural)
             const inputNumber = isActive ? parsedActiveVal : calculatedVal
             const inputSymbol = unitSymbolFor(unit, inputNumber)
+            const inputName = areaNameFor(unit, inputNumber)
 
             return (
               <div
@@ -167,7 +169,7 @@ export function AreasConverterSection() {
                         htmlFor={inputId}
                         className="text-sm sm:text-base font-semibold text-foreground cursor-pointer group-hover:text-primary transition-colors"
                       >
-                        {unit.name}
+                        {inputName}
                       </Label>
                       <Badge
                         variant="secondary"
@@ -200,7 +202,7 @@ export function AreasConverterSection() {
                             ? 'font-bold border-foreground/60 dark:border-foreground/60 focus-visible:ring-ring/40'
                             : 'font-medium'
                         }`}
-                        aria-label={`Digitar valor em ${unit.name}`}
+                        aria-label={`Digitar valor em ${inputName}`}
                       />
                       <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 whitespace-nowrap text-xs font-mono text-muted-foreground font-semibold">
                         {inputSymbol}
@@ -211,7 +213,7 @@ export function AreasConverterSection() {
                       <button
                         type="button"
                         className="inline-flex items-center gap-1 text-[11px] text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded px-1 py-0.5"
-                        aria-label={`Copiar valor de ${unit.name}`}
+                        aria-label={`Copiar valor de ${inputName}`}
                         onClick={() =>
                           calculatedVal !== null &&
                           handleCopyConverted(

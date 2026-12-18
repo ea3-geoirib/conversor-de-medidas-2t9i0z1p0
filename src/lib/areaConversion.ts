@@ -125,6 +125,18 @@ export function unitSymbolFor(unit: AreaUnit, value: number | null): string {
 }
 
 /**
+ * Nome completo da unidade para rótulos: plural quando o valor exibido
+ * (arredondado com a mesma precisão da exibição) é igual ou superior a 2;
+ * singular nos demais casos (incluindo campo vazio). O símbolo continua
+ * governado por unitSymbolFor (alq. paulista permanece invariável).
+ */
+export function areaNameFor(unit: AreaUnit, value: number | null): string {
+  if (value === null || !Number.isFinite(value)) return unit.name
+  const shown = Math.round(value * 10000) / 10000
+  return shown >= 2 ? unit.plural : unit.name
+}
+
+/**
  * Converte de uma unidade de origem para metros quadrados
  */
 export function convertToSqMeters(value: number, fromUnitId: string): number {

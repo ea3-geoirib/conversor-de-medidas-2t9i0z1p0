@@ -3,6 +3,7 @@ import {
   LENGTH_UNITS,
   convertLengthFromMeters,
   convertLengthToMeters,
+  lengthNameFor,
   lengthSymbolFor,
 } from '@/lib/lengthConversion'
 import { formatBrazilianNumber } from '@/lib/areaConversion'
@@ -14,6 +15,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Badge } from '@/components/ui/badge'
 import { Ruler, Sparkles, Info, Copy, Check } from 'lucide-react'
 import { toast } from 'sonner'
+import { ClearButton } from '@/components/ClearButton'
 
 export function LengthConverterSection() {
   // Última unidade preenchida pelo usuário + texto digitado por unidade
@@ -53,6 +55,13 @@ export function LengthConverterSection() {
     setTimeout(() => setCopiedUnitId(null), 1800)
   }
 
+  const handleReset = () => {
+    setActiveUnitId('m')
+    setRawInputValues({ m: '' })
+    setCopiedUnitId(null)
+    toast.success('Campos de comprimento zerados')
+  }
+
   return (
     <Card className="border border-border/80 shadow-sm bg-card/95 backdrop-blur-xs">
       <CardHeader className="pb-4">
@@ -70,6 +79,14 @@ export function LengthConverterSection() {
               Medidas lineares do interior paulista e do sistema métrico. Digite em qualquer campo —
               os demais exibem o valor convertido na hora. Aceita texto livre: 3 1/2, 3 e meio.
             </CardDescription>
+          </div>
+
+          <div className="flex items-center gap-2 self-end sm:self-auto">
+            <ClearButton
+              label="Zerar comprimento"
+              ariaLabel="Zerar os campos de conversão de comprimentos"
+              onClick={handleReset}
+            />
           </div>
         </div>
 
@@ -108,8 +125,10 @@ export function LengthConverterSection() {
                 ? formatBrazilianNumber(calculatedVal)
                 : ''
 
+            // Rótulo no singular/plural conforme o valor exibido (>= 2 → plural)
             const inputNumber = isActive ? parsedActiveVal : calculatedVal
             const inputSymbol = lengthSymbolFor(unit, inputNumber)
+            const inputName = lengthNameFor(unit, inputNumber)
 
             return (
               <div
@@ -128,7 +147,7 @@ export function LengthConverterSection() {
                         htmlFor={inputId}
                         className="text-sm sm:text-base font-semibold text-foreground cursor-pointer group-hover:text-primary transition-colors"
                       >
-                        {unit.name}
+                        {inputName}
                       </Label>
                       <Badge
                         variant="secondary"
@@ -159,7 +178,7 @@ export function LengthConverterSection() {
                             ? 'font-bold border-foreground/60 dark:border-foreground/60 focus-visible:ring-ring/40'
                             : 'font-medium'
                         }`}
-                        aria-label={`Digitar valor em ${unit.name}`}
+                        aria-label={`Digitar valor em ${inputName}`}
                       />
                       <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 whitespace-nowrap text-xs font-mono text-muted-foreground font-semibold">
                         {inputSymbol}
@@ -170,7 +189,7 @@ export function LengthConverterSection() {
                       <button
                         type="button"
                         className="inline-flex items-center gap-1 text-[11px] text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded px-1 py-0.5"
-                        aria-label={`Copiar valor de ${unit.name}`}
+                        aria-label={`Copiar valor de ${inputName}`}
                         onClick={() =>
                           calculatedVal !== null &&
                           handleCopyConverted(

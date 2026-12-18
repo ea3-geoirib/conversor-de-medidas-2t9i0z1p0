@@ -114,6 +114,18 @@ export function lengthSymbolFor(unit: LengthUnit, value: number | null): string 
   return shown >= 2 ? unit.pluralSymbol : unit.symbol
 }
 
+/**
+ * Nome completo da unidade para rótulos: plural quando o valor exibido
+ * (arredondado com a mesma precisão da exibição) é igual ou superior a 2;
+ * singular nos demais casos (incluindo campo vazio). O símbolo continua
+ * governado por lengthSymbolFor (mm, cm, m e km permanecem invariáveis).
+ */
+export function lengthNameFor(unit: LengthUnit, value: number | null): string {
+  if (value === null || !Number.isFinite(value)) return unit.name
+  const shown = Math.round(value * 10000) / 10000
+  return shown >= 2 ? unit.plural : unit.name
+}
+
 /** Converte de uma unidade de comprimento para metros. */
 export function convertLengthToMeters(value: number, fromUnitId: string): number {
   const unit = LENGTH_UNITS.find((u) => u.id === fromUnitId)
