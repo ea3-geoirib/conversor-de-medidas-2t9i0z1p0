@@ -161,7 +161,7 @@ export function AreasConverterSection() {
               >
                 <div className="grid grid-cols-1 md:grid-cols-12 gap-3 md:items-start">
                   {/* Coluna 1: Label e descrição */}
-                  <div className="md:col-span-4 space-y-0.5">
+                  <div className="md:col-span-5 space-y-0.5">
                     <div className="flex items-center gap-2 flex-wrap">
                       <Label
                         htmlFor={inputId}
@@ -171,7 +171,7 @@ export function AreasConverterSection() {
                       </Label>
                       <Badge
                         variant="secondary"
-                        className="text-[11px] font-mono font-medium px-1.5 py-0 bg-muted/80 text-muted-foreground border-border/50"
+                        className="whitespace-nowrap text-[11px] font-mono font-medium px-1.5 py-0 bg-muted/80 text-muted-foreground border-border/50"
                       >
                         {inputSymbol}
                       </Badge>
@@ -182,7 +182,7 @@ export function AreasConverterSection() {
                   </div>
 
                   {/* Coluna 2: ÚNICO campo por unidade (entrada e resultado ao mesmo tempo) */}
-                  <div className="md:col-span-8">
+                  <div className="md:col-span-7">
                     <div className="relative">
                       <Input
                         id={inputId}
@@ -193,14 +193,16 @@ export function AreasConverterSection() {
                         value={displayInputValue}
                         onChange={(e) => handleInputChange(unit.id, e.target.value)}
                         placeholder="0,00"
-                        className={`bg-field-input font-mono text-base h-11 pr-12 dark:bg-field-input transition-colors ${
+                        className={`bg-field-input font-mono text-base h-11 ${
+                          inputSymbol.startsWith('tarefa') ? 'pr-36' : 'pr-12'
+                        } dark:bg-field-input transition-colors ${
                           isActive
                             ? 'font-bold border-foreground/60 dark:border-foreground/60 focus-visible:ring-ring/40'
                             : 'font-medium'
                         }`}
                         aria-label={`Digitar valor em ${unit.name}`}
                       />
-                      <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-xs font-mono text-muted-foreground font-semibold">
+                      <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 whitespace-nowrap text-xs font-mono text-muted-foreground font-semibold">
                         {inputSymbol}
                       </span>
                     </div>
