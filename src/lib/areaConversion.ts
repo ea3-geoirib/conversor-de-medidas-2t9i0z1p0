@@ -1,3 +1,5 @@
+import { parseAreaInput } from '@/lib/areaInputParser'
+
 export interface AreaUnit {
   id: string
   name: string
@@ -16,7 +18,7 @@ export interface AreaUnit {
  * 1. Alqueire paulista (24.200 m²) — SOMENTE o paulista
  * 2. Hectare (10.000 m²)
  * 3. m² (1)
- * 4. Braça quadrada (4,84 m² — braça de 2,20 m)
+ * 4. Braça quadrada (4,84 m² — braça de 2,2 m)
  * 5. Celamim (1.512,5 m² — 12,5×25 braças = 27,5 m × 55 m; 1/16 do alqueire paulista)
  * 6. Tarefa (12,5×12,5 braças) = 756,25 m²
  * 7. Tarefa (15×15 braças) = 1.089 m²
@@ -56,7 +58,7 @@ export const AREA_UNITS: AreaUnit[] = [
     symbol: 'braça²',
     pluralSymbol: 'braças²',
     factorInSqMeters: 4.84,
-    description: 'Braça linear de 2,20 m (2,20 × 2,20 = 4,84 m²)',
+    description: 'Braça linear de 2,2 m (2,2 × 2,2 = 4,84 m²)',
     formulaHint: '1 braça² = 4,84 m²',
   },
   {
@@ -67,6 +69,7 @@ export const AREA_UNITS: AreaUnit[] = [
     pluralSymbol: 'celamins',
     factorInSqMeters: 1512.5,
     description: '12,5 × 25 braças = 27,5 m × 55 m (1/16 do alqueire paulista)',
+    // (sem zeros à direita: 27,5 m e 55 m já estão na forma canônica)
     formulaHint: '1 celamim = 1.512,5 m²',
   },
   {
@@ -76,7 +79,7 @@ export const AREA_UNITS: AreaUnit[] = [
     symbol: 'tarefa (12,5²)',
     pluralSymbol: 'tarefas (12,5²)',
     factorInSqMeters: 756.25,
-    description: '27,5 m × 27,5 m (12,5 braças de 2,20 m)',
+    description: '27,5 m × 27,5 m (12,5 braças de 2,2 m)',
     formulaHint: '1 tarefa = 756,25 m²',
   },
   {
@@ -86,7 +89,7 @@ export const AREA_UNITS: AreaUnit[] = [
     symbol: 'tarefa (15²)',
     pluralSymbol: 'tarefas (15²)',
     factorInSqMeters: 1089,
-    description: '33 m × 33 m (15 braças de 2,20 m)',
+    description: '33 m × 33 m (15 braças de 2,2 m)',
     formulaHint: '1 tarefa = 1.089 m²',
   },
   {
@@ -148,34 +151,12 @@ export function convertFromSqMeters(sqMeters: number, toUnitId: string): number 
 }
 
 /**
- * Analisa string digitada pelo usuário aceitando vírgula ou ponto como separador decimal.
- * Remove espaços, pontos de milhar e formatações parciais.
+ * Analisa string digitada pelo usuário aceitando vírgula ou ponto como separador decimal,
+ * frações simples, "e meio" e dimensões largura×comprimento (regras determinísticas).
+ * Delega ao parser de texto livre (areaInputParser) e mantém a assinatura antiga.
  */
 export function parseBrazilianNumber(raw: string): number | null {
-  if (!raw) return null
-  const trimmed = raw.trim()
-  if (trimmed === '') return null
-
-  // Substitui pontos como separadores de milhar se houver vírgula como decimal (ex: 1.512,5 -> 1512.5)
-  // Se contiver vírgula:
-  if (trimmed.includes(',')) {
-    const cleaned = trimmed.replace(/\./g, '').replace(',', '.')
-    const parsed = Number(cleaned)
-    return Number.isFinite(parsed) ? parsed : null
-  }
-
-  // Se contiver apenas ponto, verificar se é formato brasileiro de milhar sem vírgula ou decimal internacional
-  // Se tem múltiplos pontos (ex: 1.000.000), são milhares:
-  const pointCount = (trimmed.match(/\./g) || []).length
-  if (pointCount > 1) {
-    const cleaned = trimmed.replace(/\./g, '')
-    const parsed = Number(cleaned)
-    return Number.isFinite(parsed) ? parsed : null
-  }
-
-  // Ponto único: pode ser decimal (ex: 1512.5)
-  const parsed = Number(trimmed)
-  return Number.isFinite(parsed) ? parsed : null
+  return parseAreaInput(raw)
 }
 
 /**

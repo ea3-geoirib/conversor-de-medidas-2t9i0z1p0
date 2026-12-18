@@ -4,15 +4,14 @@ import {
   convertFromSqMeters,
   convertToSqMeters,
   formatBrazilianNumber,
-  parseBrazilianNumber,
   unitSymbolFor,
 } from '@/lib/areaConversion'
+import { parseAreaInput, formatTypingArea } from '@/lib/areaInputParser'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
-import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
-import { ArrowRightLeft, Copy, Check, Sparkles, Info } from 'lucide-react'
+import { ArrowRightLeft, Sparkles, Info, Copy, Check } from 'lucide-react'
 import { toast } from 'sonner'
 import { CLEAR_ALL_EVENT } from '@/lib/clearAll'
 import { ClearButton } from '@/components/ClearButton'
@@ -25,8 +24,8 @@ export function AreasConverterSection() {
   const [copiedUnitId, setCopiedUnitId] = useState<string | null>(null)
 
   // Calcula o valor atual em m² baseado no último campo editado
-  const activeRaw = rawInputValues[activeUnitId] || ''
-  const parsedActiveVal = parseBrazilianNumber(activeRaw)
+  const activeRaw = rawInputValues[activeUnitId] ?? ''
+  const parsedActiveVal = parseAreaInput(activeRaw)
   const currentSqMeters =
     parsedActiveVal !== null ? convertToSqMeters(parsedActiveVal, activeUnitId) : null
 
@@ -74,8 +73,8 @@ export function AreasConverterSection() {
               </CardTitle>
             </div>
             <CardDescription className="text-sm text-muted-foreground">
-              Medidas agrárias típicas do interior paulista. Preencha qualquer campo à esquerda para
-              converter todas as demais unidades instantaneamente.
+              Medidas agrárias do interior paulista. Digite em qualquer campo — os demais exibem o
+              valor convertido na hora. Aceita texto livre: 3 1/2, 3 alq e meio, 10×20 m.
             </CardDescription>
           </div>
 
@@ -103,14 +102,14 @@ export function AreasConverterSection() {
           <button
             type="button"
             onClick={() => handleSetExample('hectare', '1')}
-            className="rounded-full bg-secondary/80 px-2.5 py-0.5 text-xs text-secondary-foreground hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring transition-colors"
+            className="rounded-full bg-secondary/80 px-2.5 py-0.5 text-xs text-secondary-foreground hover:bg-secondary focus-visible:ring-2 focus-visible:ring-ring transition-colors"
           >
             1 hectare (10.000 m²)
           </button>
           <button
             type="button"
             onClick={() => handleSetExample('celamim', '1')}
-            className="rounded-full bg-secondary/80 px-2.5 py-0.5 text-xs text-secondary-foreground hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring transition-colors"
+            className="rounded-full bg-secondary/80 px-2.5 py-0.5 text-xs text-secondary-foreground hover:bg-secondary focus-visible:ring-2 focus-visible:ring-ring transition-colors"
           >
             1 celamim (1/16 alq.)
           </button>
@@ -118,50 +117,38 @@ export function AreasConverterSection() {
       </CardHeader>
 
       <CardContent className="space-y-3 pt-1">
-        {/* Cabeçalho da tabela / grid desktop */}
-        <div className="hidden md:grid grid-cols-12 gap-3 pb-2 border-b border-border text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-          <div className="col-span-4">Unidade de Medida</div>
-          <div className="col-span-4">Campo de Entrada (digite aqui)</div>
-          <div className="col-span-4">Valor Convertido (calculado)</div>
-        </div>
-
         {/* Lista ordenada exatamente como exigido:
-            1. m² (1)
-            2. Braça quadrada (4,84 m²)
-            3. Celamim (1.512,5 m²)
-            4. Tarefa (12,5×12,5) = 756,25 m²
-            5. Tarefa (15×15) = 1.089 m²
-            6. Hectare (10.000 m²)
-            7. Alqueire paulista (24.200 m²)
+            1. Alqueire paulista (24.200 m²)
+            2. Hectare (10.000 m²)
+            3. m² (1)
+            4. Braça quadrada (4,84 m²)
+            5. Celamim (1.512,5 m²)
+            6. Tarefa (12,5×12,5) = 756,25 m²
+            7. Tarefa (15×15) = 1.089 m²
             8. Quilômetro quadrado (1.000.000 m²)
         */}
         <div className="space-y-2.5">
-          {AREA_UNITS.map((unit, index) => {
+          {AREA_UNITS.map((unit) => {
             const inputId = `area-input-${unit.id}`
             const isActive = activeUnitId === unit.id
+            const isCopied = copiedUnitId === unit.id
 
-            // Valor do input: se for o ativo, usa o rawInput que o usuário está digitando
-            // Se não for o ativo, exibe o valor calculado correspondente em formato editável se o usuário clicar
+            // Valor calculado para esta unidade a partir do campo ativo
             const calculatedVal =
               currentSqMeters !== null ? convertFromSqMeters(currentSqMeters, unit.id) : null
 
+            // O que aparece no campo: no ativo, o texto que o usuário digita (formatado com
+            // ponto de milhar enquanto digita); nos demais, o valor convertido formatado.
+            const activeDisplayValue = formatTypingArea(rawInputValues[unit.id] ?? '')
             const displayInputValue = isActive
-              ? (rawInputValues[unit.id] ?? '')
+              ? activeDisplayValue
               : calculatedVal !== null
                 ? formatBrazilianNumber(calculatedVal)
                 : ''
 
-            const formattedConverted =
-              calculatedVal !== null ? formatBrazilianNumber(calculatedVal) : '—'
-
             // Rótulo no singular/plural conforme o valor exibido (braça, tarefa, celamim)
-            const resultSymbol = unitSymbolFor(unit, calculatedVal)
-
-            // Rótulo dos campos de entrada: mesma regra de plural, sobre o valor que aparece no campo
             const inputNumber = isActive ? parsedActiveVal : calculatedVal
             const inputSymbol = unitSymbolFor(unit, inputNumber)
-
-            const isCopied = copiedUnitId === unit.id
 
             return (
               <div
@@ -194,8 +181,8 @@ export function AreasConverterSection() {
                     </p>
                   </div>
 
-                  {/* Coluna 2: Campo de entrada (à esquerda do resultado) */}
-                  <div className="md:col-span-4">
+                  {/* Coluna 2: ÚNICO campo por unidade (entrada e resultado ao mesmo tempo) */}
+                  <div className="md:col-span-8">
                     <div className="relative">
                       <Input
                         id={inputId}
@@ -206,10 +193,10 @@ export function AreasConverterSection() {
                         value={displayInputValue}
                         onChange={(e) => handleInputChange(unit.id, e.target.value)}
                         placeholder="0,00"
-                        className={`bg-field-input font-mono text-base font-medium pr-12 dark:bg-field-input transition-colors ${
+                        className={`bg-field-input font-mono text-base h-11 pr-12 dark:bg-field-input transition-colors ${
                           isActive
-                            ? 'border-foreground/40 dark:border-foreground/40 focus-visible:ring-ring/40'
-                            : ''
+                            ? 'font-bold border-foreground/60 dark:border-foreground/60 focus-visible:ring-ring/40'
+                            : 'font-medium'
                         }`}
                         aria-label={`Digitar valor em ${unit.name}`}
                       />
@@ -217,42 +204,35 @@ export function AreasConverterSection() {
                         {inputSymbol}
                       </span>
                     </div>
-                  </div>
-
-                  {/* Coluna 3: Valor convertido (à direita) */}
-                  <div className="md:col-span-4 flex items-center justify-between gap-2 rounded-lg bg-field-result dark:bg-field-result px-3 py-2 border border-border/50 dark:border-border/40">
-                    <div className="min-w-0 flex-1">
-                      <span className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground block md:hidden">
-                        Convertido
-                      </span>
-                      <div className="flex items-baseline gap-1.5 truncate">
-                        <span className="font-mono text-base sm:text-lg font-bold text-foreground tracking-tight truncate">
-                          {formattedConverted}
-                        </span>
-                        <span className="font-mono text-xs text-muted-foreground shrink-0 font-medium">
-                          {resultSymbol}
-                        </span>
-                      </div>
+                    {/* Botão de copiar (menor, junto ao campo) */}
+                    <div className="flex items-center gap-1.5 mt-1.5 md:mt-1">
+                      <button
+                        type="button"
+                        className="inline-flex items-center gap-1 text-[11px] text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded px-1 py-0.5"
+                        aria-label={`Copiar valor de ${unit.name}`}
+                        onClick={() =>
+                          calculatedVal !== null &&
+                          handleCopyConverted(
+                            unit.id,
+                            formatBrazilianNumber(calculatedVal),
+                            inputSymbol,
+                          )
+                        }
+                        disabled={calculatedVal === null}
+                      >
+                        {isCopied ? (
+                          <>
+                            <Check className="h-3 w-3 text-emerald-600 dark:text-emerald-400" />
+                            <span>Copiado</span>
+                          </>
+                        ) : (
+                          <>
+                            <Copy className="h-3 w-3" aria-hidden="true" />
+                            <span>Copiar</span>
+                          </>
+                        )}
+                      </button>
                     </div>
-
-                    <Button
-                      type="button"
-                      variant="ghost"
-                      size="icon"
-                      className="h-8 w-8 shrink-0 text-muted-foreground hover:text-foreground"
-                      aria-label={`Copiar valor convertido de ${unit.name}`}
-                      onClick={() => handleCopyConverted(unit.id, formattedConverted, resultSymbol)}
-                      disabled={calculatedVal === null}
-                    >
-                      {isCopied ? (
-                        <Check
-                          className="h-4 w-4 text-emerald-600 dark:text-emerald-400"
-                          aria-hidden="true"
-                        />
-                      ) : (
-                        <Copy className="h-4 w-4" aria-hidden="true" />
-                      )}
-                    </Button>
                   </div>
                 </div>
 
