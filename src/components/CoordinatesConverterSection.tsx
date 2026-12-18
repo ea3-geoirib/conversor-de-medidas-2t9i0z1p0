@@ -11,7 +11,8 @@ import { toast } from 'sonner'
 import { ClearButton } from '@/components/ClearButton'
 
 export function CoordinatesConverterSection() {
-  const [inputCoords, setInputCoords] = useState<string>('-23.5505, -46.6333')
+  // O campo começa vazio
+  const [inputCoords, setInputCoords] = useState<string>('')
   const [copiedKey, setCopiedKey] = useState<string | null>(null)
 
   const result = parseAndConvertCoordinates(inputCoords)
@@ -31,7 +32,7 @@ export function CoordinatesConverterSection() {
 
   const handleReset = () => {
     setInputCoords('')
-    toast.success('Campo de coordenadas limpo')
+    toast.success('Campo de coordenadas zerado')
   }
 
   // O botão "Zerar tudo" (na seção de áreas) também limpa o campo de coordenadas
@@ -62,8 +63,8 @@ export function CoordinatesConverterSection() {
 
           <div className="flex items-center gap-2 self-end sm:self-auto">
             <ClearButton
-              label="Limpar"
-              ariaLabel="Limpar campo de coordenadas"
+              label="Zerar tudo"
+              ariaLabel="Zerar o campo de coordenadas"
               onClick={handleReset}
             />
           </div>

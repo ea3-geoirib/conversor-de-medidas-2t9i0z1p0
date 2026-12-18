@@ -20,9 +20,8 @@ import { ClearButton } from '@/components/ClearButton'
 export function AreasConverterSection() {
   // Guardamos qual unidade foi a última fonte preenchida pelo usuário e o texto digitado
   const [activeUnitId, setActiveUnitId] = useState<string>('m2')
-  const [rawInputValues, setRawInputValues] = useState<Record<string, string>>({
-    m2: '10.000', // Padrão inicial simpático: 10.000 m² = 1 hectare
-  })
+  // Todos os campos começam vazios
+  const [rawInputValues, setRawInputValues] = useState<Record<string, string>>({})
   const [copiedUnitId, setCopiedUnitId] = useState<string | null>(null)
 
   // Calcula o valor atual em m² baseado no último campo editado
