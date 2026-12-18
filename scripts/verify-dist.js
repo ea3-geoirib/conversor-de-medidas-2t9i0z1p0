@@ -19,7 +19,10 @@ const checks = [
   ['inline module script present', /<script type="module">/.test(html)],
   ['no absolute asset URLs', !/(src|href)="\/[^"]*"/.test(html)],
   ['no relative asset URLs', !/src="(\.\/|\.\.\/)[^"]*"/.test(html)],
-  ['no bundled JS/CSS left in dist/', files.every((f) => f === 'index.html' || /\.(png|ico|svg|jpg|webp|woff2?|ttf)$/.test(f))],
+  [
+    'no bundled JS/CSS left in dist/',
+    files.every((f) => f === 'index.html' || /\.(png|ico|svg|jpg|webp|woff2?|ttf)$/.test(f)),
+  ],
   ['has app root div', html.includes('id="root"')],
   ['has theme init script', html.includes("localStorage.getItem('theme')")],
 ]
