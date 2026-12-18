@@ -237,7 +237,7 @@ export function AreasConverterSection() {
                 </div>
 
                 {unit.formulaHint && (
-                  <div className="mt-2 pt-2 border-t border-border/30 flex items-center gap-1.5 text-[11px] text-muted-foreground/80">
+                  <div className="mt-1 pt-1.5 border-t border-border/30 flex items-center gap-1.5 text-[11px] text-muted-foreground/80">
                     <Info className="h-3 w-3 shrink-0" aria-hidden="true" />
                     <span>{unit.formulaHint}</span>
                   </div>
