@@ -118,7 +118,7 @@ export function CoordinatesConverterSection() {
               value={inputCoords}
               onChange={(e) => setInputCoords(e.target.value)}
               placeholder="Ex.: -23.5505, -46.6333 ou 23°33'01,8&quot;S, 46°37'59,9&quot;W"
-              className={`font-mono text-base font-medium h-12 pr-10 transition-colors ${
+              className={`bg-field-input dark:bg-field-input font-mono text-base font-medium h-12 pr-10 transition-colors ${
                 !result.isValid && inputCoords.trim() !== ''
                   ? 'border-destructive focus-visible:ring-destructive'
                   : 'focus-visible:ring-sky-500/30'
@@ -150,7 +150,7 @@ export function CoordinatesConverterSection() {
           <div
             className={`rounded-xl border p-4 transition-all ${
               result.isValid
-                ? 'border-border/80 bg-gradient-to-b from-card to-muted/20 shadow-xs'
+                ? 'border-border/80 bg-gradient-to-b from-card to-muted/20 dark:from-card dark:to-muted/20 shadow-xs'
                 : 'border-dashed border-border/60 bg-muted/10 opacity-70'
             }`}
           >
@@ -189,7 +189,7 @@ export function CoordinatesConverterSection() {
             {result.isValid && result.lat && result.lng ? (
               <div className="space-y-2.5">
                 {/* Latitude DMS */}
-                <div className="flex items-center justify-between p-2.5 rounded-lg bg-background border border-border/60">
+                <div className="flex items-center justify-between p-2.5 rounded-lg bg-field-result dark:bg-field-result border border-border/60">
                   <div className="space-y-0.5">
                     <span className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider">
                       Latitude
@@ -215,7 +215,7 @@ export function CoordinatesConverterSection() {
                 </div>
 
                 {/* Longitude DMS */}
-                <div className="flex items-center justify-between p-2.5 rounded-lg bg-background border border-border/60">
+                <div className="flex items-center justify-between p-2.5 rounded-lg bg-field-result dark:bg-field-result border border-border/60">
                   <div className="space-y-0.5">
                     <span className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider">
                       Longitude
@@ -256,7 +256,7 @@ export function CoordinatesConverterSection() {
           <div
             className={`rounded-xl border p-4 transition-all ${
               result.isValid
-                ? 'border-border/80 bg-gradient-to-b from-card to-muted/20 shadow-xs'
+                ? 'border-border/80 bg-gradient-to-b from-card to-muted/20 dark:from-card dark:to-muted/20 shadow-xs'
                 : 'border-dashed border-border/60 bg-muted/10 opacity-70'
             }`}
           >
@@ -297,7 +297,7 @@ export function CoordinatesConverterSection() {
             {result.isValid && result.lat && result.lng ? (
               <div className="space-y-2.5">
                 {/* Latitude Decimal */}
-                <div className="flex items-center justify-between p-2.5 rounded-lg bg-background border border-border/60">
+                <div className="flex items-center justify-between p-2.5 rounded-lg bg-field-result dark:bg-field-result border border-border/60">
                   <div className="space-y-0.5">
                     <span className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider">
                       Latitude Decimal
@@ -325,7 +325,7 @@ export function CoordinatesConverterSection() {
                 </div>
 
                 {/* Longitude Decimal */}
-                <div className="flex items-center justify-between p-2.5 rounded-lg bg-background border border-border/60">
+                <div className="flex items-center justify-between p-2.5 rounded-lg bg-field-result dark:bg-field-result border border-border/60">
                   <div className="space-y-0.5">
                     <span className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider">
                       Longitude Decimal

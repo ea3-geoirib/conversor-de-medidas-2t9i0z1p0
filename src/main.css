@@ -9,11 +9,14 @@
 
 @layer base {
   :root {
-    /* Change the colors to match the design system */
-    --background: 0 0% 100%;
+    /* Tema claro: fundo pastel discreto (verde suave dessaturado) para dar
+       identidade à página sem perder a leveza. Superfícies em degradê:
+       página (95%) > cartão (98,5%) > campo de entrada (branco) e
+       campo de resposta (tom intermediário, --field-result). */
+    --background: 145 24% 95%;
     --foreground: 222.2 84% 4.9%;
 
-    --card: 0 0% 100%;
+    --card: 145 28% 98.5%;
     --card-foreground: 222.2 84% 4.9%;
 
     --popover: 0 0% 100%;
@@ -22,20 +25,25 @@
     --primary: 222.2 84% 4.9%;
     --primary-foreground: 210 40% 98%;
 
-    --secondary: 210 40% 98%;
+    --secondary: 145 18% 92.5%;
     --secondary-foreground: 222.2 84% 4.9%;
 
-    --muted: 210 40% 98%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+    --muted: 145 16% 92%;
+    --muted-foreground: 215.4 16.3% 40.9%;
 
-    --accent: 210 40% 98%;
+    --accent: 145 18% 92.5%;
     --accent-foreground: 222.2 84% 4.9%;
 
     --destructive: 0 72.2% 50.6%;
     --destructive-foreground: 210 40% 98%;
 
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
+    /* Campos do tema claro: entrada sempre branca; resposta em tom
+       intermediário, distinto do branco e do fundo pastel da página. */
+    --field-input: 0 0% 100%;
+    --field-result: 145 20% 90.5%;
+
+    --border: 145 14% 86%;
+    --input: 145 14% 84%;
     --ring: 142.1 76.2% 36.3%;
 
     --radius: 0.75rem;
@@ -100,6 +108,11 @@
     --sidebar-accent-foreground: 210 40% 98%;
     --sidebar-border: 217.2 32.6% 17.5%;
     --sidebar-ring: 222.2 84% 4.9%;
+
+    /* Escuro: campos de entrada e resposta seguem a mesma hierarquia,
+      levemente mais claros que o cartão para manter a leitura boa. */
+    --field-input: 217.2 32.6% 13%;
+    --field-result: 217.2 32.6% 9%;
 
     --chart-1: 270 100% 44%;
     --chart-2: 164 100% 38%;

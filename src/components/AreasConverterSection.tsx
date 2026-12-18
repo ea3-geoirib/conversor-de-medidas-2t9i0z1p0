@@ -206,7 +206,7 @@ export function AreasConverterSection() {
                         value={displayInputValue}
                         onChange={(e) => handleInputChange(unit.id, e.target.value)}
                         placeholder="0,00"
-                        className={`font-mono text-base font-medium pr-12 transition-colors ${
+                        className={`bg-field-input font-mono text-base font-medium pr-12 dark:bg-field-input transition-colors ${
                           isActive
                             ? 'border-emerald-500 dark:border-emerald-500 focus-visible:ring-emerald-500/30'
                             : ''
@@ -220,7 +220,7 @@ export function AreasConverterSection() {
                   </div>
 
                   {/* Coluna 3: Valor convertido (à direita) */}
-                  <div className="md:col-span-4 flex items-center justify-between gap-2 rounded-lg bg-muted/40 dark:bg-muted/20 px-3 py-2 border border-border/40">
+                  <div className="md:col-span-4 flex items-center justify-between gap-2 rounded-lg bg-field-result px-3 py-2 border border-border/40">
                     <div className="min-w-0 flex-1">
                       <span className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground block md:hidden">
                         Convertido
