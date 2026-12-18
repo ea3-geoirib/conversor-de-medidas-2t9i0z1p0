@@ -1,5 +1,6 @@
 /* Main App Component - Handles routing (using react-router-dom), query client and other providers - use this file to add all routes */
-import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import { Routes, Route } from 'react-router-dom'
+import AppRouter from '@/components/AppRouter'
 import { ThemeProvider } from 'next-themes'
 import { Toaster } from '@/components/ui/toaster'
 import { Toaster as Sonner } from '@/components/ui/sonner'
@@ -13,7 +14,7 @@ import Layout from './components/Layout'
 
 const App = () => (
   <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
-    <BrowserRouter>
+    <AppRouter>
       <TooltipProvider>
         <Toaster />
         <Sonner />
@@ -25,7 +26,7 @@ const App = () => (
           <Route path="*" element={<NotFound />} />
         </Routes>
       </TooltipProvider>
-    </BrowserRouter>
+    </AppRouter>
   </ThemeProvider>
 )
 

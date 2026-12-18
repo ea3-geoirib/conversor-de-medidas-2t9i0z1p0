@@ -1,131 +1,50 @@
-# Projeto Criado com o Skip
+# Conversor de Medidas
 
-Este projeto foi criado de ponta a ponta com o [Skip](https://goskip.dev).
+Conversor de medidas agrárias do interior paulista (alqueire paulista, tarefas, celamim etc.) e de coordenadas geográficas (DMS e decimal). **Aplicativo 100% local e estático**: sem servidor, sem banco de dados, sem nuvem, sem IA — tudo roda no seu navegador, na sua máquina.
 
-## 🚀 Stack Tecnológica
+## Como usar no seu computador (pasta local)
 
-- **React 19** - Biblioteca JavaScript para construção de interfaces
-- **Vite** - Build tool extremamente rápida
-- **TypeScript** - Superset tipado do JavaScript
-- **Shadcn UI** - Componentes reutilizáveis e acessíveis
-- **Tailwind CSS** - Framework CSS utility-first
-- **React Router** - Roteamento para aplicações React
-- **React Hook Form** - Gerenciamento de formulários performático
-- **Zod** - Validação de schemas TypeScript-first
-- **Recharts** - Biblioteca de gráficos para React
+A pasta `dist/` gerada pelo build **é o app completo**. Para gerá-la:
 
-## 📋 Pré-requisitos
+1. Instale o [Node.js](https://nodejs.org) (versão 18 ou superior).
+2. Baixe/copie o código deste projeto para uma pasta no seu HD.
+3. No terminal, dentro dessa pasta:
 
-- Node.js 18+
-- npm
+   ```bash
+   npm install
+   npm run build
+   ```
 
-## 🔧 Instalação
+4. Ao final, a pasta `dist/` contém um único arquivo `index.html` autocontido (HTML, CSS e JavaScript embutidos), além das imagens do app.
+5. **Copie a pasta `dist/` para onde quiser** (HD externo, pendrive, outra máquina) e dê **duplo clique em `index.html`** — o app abre no navegador padrão e funciona inteiramente offline.
+
+Não precisa de servidor, instalação ou configuração: o `index.html` é um arquivo comum que o navegador abre direto do disco.
+
+> Dica: se quiser, renomeie o `index.html` (por exemplo, para `Conversor de Medidas.html`) — a renomeação não afeta o funcionamento.
+
+## Desenvolvimento e hospedagem
+
+Para desenvolvimento local:
 
 ```bash
 npm install
-```
-
-## 💻 Scripts Disponíveis
-
-### Desenvolvimento
-
-```bash
-# Iniciar servidor de desenvolvimento
-npm start
-# ou
 npm run dev
 ```
 
-Abre a aplicação em modo de desenvolvimento em [http://localhost:5173](http://localhost:5173).
-
-### Build
+O app é servido em `http://localhost:8080`. Para pré-visualizar o build de produção localmente:
 
 ```bash
-# Build para produção
-npm run build
-
-# Build para desenvolvimento
-npm run build:dev
-```
-
-Gera os arquivos otimizados para produção na pasta `dist/`.
-
-### Preview
-
-```bash
-# Visualizar build de produção localmente
 npm run preview
 ```
 
-Permite visualizar a build de produção localmente antes do deploy.
+O mesmo build de produção (`dist/`) também pode ser hospedado em qualquer servidor estático ou serviço de hospedagem — os caminhos são relativos, então funciona em qualquer rota. O comportamento é o mesmo abrindo por arquivo local ou pela web.
 
-### Linting e Formatação
+## O que existe dentro do app
 
-```bash
-# Executar linter
-npm run lint
+- **Conversor de áreas**: alqueire paulista (24.200 m²), tarefas (756,25 m² e 1.089 m²), celamim, m², a, ha, km². Aceita digitação livre determinística (frações como `3 1/2`, expressões como `3 alq e meio`, dimensões como `10×20 m`).
+- **Conversor de coordenadas**: DMS ↔ decimal, com regras de hemisfério S/W.
+- **Temas claro/escuro** e botões "Zerar tudo".
 
-# Executar linter e corrigir problemas automaticamente
-npm run lint:fix
+## Privacidade
 
-# Formatar código com Oxfmt
-npm run format
-```
-
-## 📁 Estrutura do Projeto
-
-```
-.
-├── src/              # Código fonte da aplicação
-├── public/           # Arquivos estáticos
-├── dist/             # Build de produção (gerado)
-├── node_modules/     # Dependências (gerado)
-└── package.json      # Configurações e dependências do projeto
-```
-
-## 🎨 Componentes UI
-
-Este template inclui uma biblioteca completa de componentes Shadcn UI baseados em Radix UI:
-
-- Accordion
-- Alert Dialog
-- Avatar
-- Button
-- Checkbox
-- Dialog
-- Dropdown Menu
-- Form
-- Input
-- Label
-- Select
-- Switch
-- Tabs
-- Toast
-- Tooltip
-- E muito mais...
-
-## 📝 Ferramentas de Qualidade de Código
-
-- **TypeScript**: Tipagem estática
-- **Oxlint**: Linter extremamente rápido
-- **Oxfmt**: Formatação automática de código
-
-## 🔄 Workflow de Desenvolvimento
-
-1. Instale as dependências: `npm install`
-2. Inicie o servidor de desenvolvimento: `npm start`
-3. Faça suas alterações
-4. Verifique o código: `npm run lint`
-5. Formate o código: `npm run format`
-6. Crie a build: `npm run build`
-7. Visualize a build: `npm run preview`
-
-## 📦 Build e Deploy
-
-Para criar uma build otimizada para produção:
-
-```bash
-npm run build
-```
-
-Os arquivos otimizados serão gerados na pasta `dist/` e estarão prontos para deploy.
+Nenhum dado sai do seu computador: não há telemetria, cookies de rastreio nem armazenamento em nuvem. A única informação salva no navegador é a preferência de tema (claro/escuro), via `localStorage` do próprio navegador.
